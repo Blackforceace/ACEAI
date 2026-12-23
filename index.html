@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050509">
+  <title>ACE.AI — Beyond Zero Studios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="gate" class="gate">
+    <div class="gate-center">
+      <div class="gate-overline">BEYOND ZERO STUDIOS PRESENTS</div>
+      <img class="gate-logo" src="assets/aceai-logo.webp" alt="ACE.AI logo">
+      <p class="gate-tagline">YOUR UNIVERSE. YOUR CHARACTERS. YOUR ANIMATION.</p>
+      <form id="access-form">
+        <label for="passcode">ENTER ACCESS CODE</label>
+        <input id="passcode" type="password" inputmode="numeric" maxlength="12" placeholder="••••••" autocomplete="off" required>
+        <button type="submit">ENTER ACE.AI <span>↗</span></button>
+        <p id="gate-error" role="alert"></p>
+      </form>
+      <div class="gate-caption">A NEW WAY TO CREATE 2D WORLDS</div>
+    </div>
+    <div class="gate-studio"><img src="assets/beyond-zero-studios.webp" alt="Beyond Zero Studios"></div>
+  </section>
+
+  <main id="app" class="app hidden">
+    <header class="topbar">
+      <a class="brand" href="#top"><img src="assets/aceai-logo.webp" alt="ACE.AI"></a>
+      <nav><a href="#create" class="active">CREATE</a><a href="#characters">CHARACTERS</a><a href="#scenes">SCENES</a></nav>
+      <button id="lock-btn" class="lock">LOCK SESSION ↗</button>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="eyebrow">THE 2D ANIMATION CREATIVE ENGINE</div>
+      <h1>CREATE YOUR<br><span>OWN UNIVERSE.</span></h1>
+      <p>Build expressive anime and cartoon scenes with character consistency, scene continuity, and creator-level control.</p>
+      <div class="hero-pills"><span>2D ANIME</span><span>CARTOON</span><span>CHARACTER LOCK</span><span>15-SECOND CLIPS</span></div>
+    </section>
+
+    <section class="panel create-panel" id="create">
+      <div class="panel-heading"><div><div class="eyebrow">01 / GENERATION STUDIO</div><h2>What are we creating?</h2></div><div class="ready"><i></i> ACE ENGINE <b>READY</b></div></div>
+      <div class="toolbar">
+        <div class="mode-switch">
+          <button class="mode active" data-mode="image">▧ &nbsp; IMAGE MODE</button>
+          <button class="mode" data-mode="video">▶ &nbsp; VIDEO MODE <small>15 SEC</small></button>
+        </div>
+        <label class="toggle-label">DETAILED MODE <input id="detailed-toggle" type="checkbox"><span class="toggle"></span></label>
+      </div>
+      <label class="field-label" for="prompt">DESCRIBE YOUR SCENE</label>
+      <textarea id="prompt" maxlength="2000" placeholder="Tell ACE.AI what happens in your scene...&#10;&#10;Example: A waffle becomes the unlikely hero of a chaotic anime adventure."></textarea>
+      <div class="under-prompt"><span>Start simple, or switch on Detailed Mode for more control.</span><span id="char-count">0 / 2,000</span></div>
+
+      <div id="details-panel" class="details hidden">
+        <div class="detail-heading"><div><div class="eyebrow">CREATOR CONTROL</div><h3>Scene Details</h3></div><span>Fine-tune the look and feel</span></div>
+        <div class="detail-grid">
+          <div><label class="field-label" for="style">ART STYLE</label><select id="style"><option>Anime</option><option>Cartoon</option><option>Retro 2D</option><option>Ink and cel-shaded</option></select></div>
+          <div><label class="field-label" for="shot">CAMERA</label><select id="shot"><option>ACE.AI decides</option><option>Wide establishing shot</option><option>Medium character shot</option><option>Close-up</option><option>Dynamic tracking shot</option></select></div>
+          <div><label class="field-label" for="mood">MOOD</label><select id="mood"><option>ACE.AI decides</option><option>High-energy</option><option>Comedic</option><option>Dramatic</option><option>Mysterious</option><option>Wholesome</option></select></div>
+          <div><label class="field-label" for="duration">DURATION</label><input id="duration" value="Still image" disabled></div>
+        </div>
+        <div class="detect-row"><div><label class="field-label">RELEVANT NAMES DETECTED</label><p>Scan your prompt, then assign detected names to character slots.</p></div><button id="scan-btn" class="outline-btn">SCAN PROMPT ↗</button></div>
+        <div id="detected" class="detected"><span>No names scanned yet.</span></div>
+        <p class="helper-note">Unspecified characters and environments can be generated automatically.</p>
+      </div>
+
+      <div class="generate-row">
+        <div class="engine-stamp"><span>✦</span><div><b>ACE.AI</b><small>CREATIVE SESSION</small></div></div>
+        <button id="generate-btn" class="generate">GENERATE <span>↗</span></button>
+      </div>
+      <div id="result" class="result hidden" aria-live="polite"></div>
+    </section>
+
+    <section class="lower-grid">
+      <article class="panel manager" id="characters">
+        <div class="eyebrow">02 / CONTINUITY SYSTEM</div>
+        <div class="manager-title"><h2>Character Slots</h2><b id="slot-count">0 / 8 ACTIVE</b></div>
+        <p>Keep your cast recognizable from scene to scene.</p>
+        <div id="character-list" class="character-list"><div class="empty">Your cast starts here. Add a character to create a slot.</div></div>
+        <button id="add-character" class="add">＋ ADD CHARACTER SLOT</button>
+        <div class="manager-foot"><span>SAVED KEY CHARACTERS</span><b>0 / 20</b></div>
+      </article>
+      <article class="panel manager" id="scenes">
+        <div class="eyebrow">03 / WORLD CONTINUITY</div>
+        <div class="manager-title"><h2>Saved Scenes</h2><b>0 / 5 SAVED</b></div>
+        <p>Define a location once, then bring it back whenever your story returns.</p>
+        <div class="scene-empty"><span>⌁</span><b>Your worlds are waiting.</b><small>Each saved scene can hold one primary image and four additional references.</small></div>
+        <button id="add-scene" class="add">＋ CREATE SCENE PROFILE</button>
+      </article>
+    </section>
+
+    <footer><div class="footer-logos"><img src="assets/aceai-logo.webp" alt="ACE.AI"><span>×</span><img src="assets/beyond-zero-studios.webp" alt="Beyond Zero Studios"></div><div>AN ORIGINAL CREATIVE PLATFORM<br><b>BEYOND ZERO STUDIOS</b></div><small>BZ / 2026</small></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
